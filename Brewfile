@@ -5,6 +5,7 @@ brew "ffmpeg"
 brew "git-filter-repo"
 brew "mas"
 brew "sevenzip"
+brew "tmux"
 brew "uv"
 uv "pymobiledevice3"
 
