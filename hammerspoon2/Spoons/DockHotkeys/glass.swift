@@ -1,7 +1,7 @@
 import AppKit
 
 struct Badge: Decodable {
-    let n: Int
+    let label: String
     let x: Double
     let y: Double
     let size: Double
@@ -48,7 +48,7 @@ final class BadgeWindow: NSPanel {
         let font = NSFont.systemFont(ofSize: size * 0.6, weight: .semibold)
         let rounded = font.fontDescriptor.withDesign(.rounded).flatMap { NSFont(descriptor: $0, size: font.pointSize) }
         label.font = rounded ?? font
-        label.stringValue = String(badge.n)
+        label.stringValue = badge.label
         orderFrontRegardless()
     }
 }

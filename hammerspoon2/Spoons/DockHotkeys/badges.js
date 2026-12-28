@@ -30,7 +30,7 @@ function fit(style, icons) {
 }
 
 function draw(base) {
-  const { bar, icons } = dock.icons(10)
+  const { bar, icons } = dock.icons()
   const style = fit(base, icons)
   const next = JSON.stringify({ bar, icons, style })
   if (next === layout) return
@@ -41,7 +41,7 @@ function draw(base) {
 
   if (style.glass) {
     glass.show(icons.map((icon, i) => ({
-      n: (i + 1) % 10,
+      label: dock.keys[i].toUpperCase(),
       x: icon.x + style.x,
       y: icon.y + style.y,
       size: style.size,
@@ -69,7 +69,7 @@ function draw(base) {
         },
         {
           type: "image",
-          image: HSImage.fromSymbol(`${i + 1}.${style.symbol}`),
+          image: HSImage.fromSymbol(`${dock.keys[i]}.${style.symbol}`),
           frame: { x, y, w: style.size, h: style.size },
           imageScaling: "scaleProportionally",
         },
@@ -88,7 +88,7 @@ function draw(base) {
       },
       {
         type: "text",
-        text: String((i + 1) % 10),
+        text: dock.keys[i].toUpperCase(),
         frame: { x, y: y + style.textY, w: style.size, h: style.size },
         textSize: style.textSize,
         textColor: style.text,

@@ -2,6 +2,6 @@
     "name": "DockHotkeys",
     "author": "seansmoove49",
     "version": "0.1.0",
-    "description": "Draws a number on each of the first nine Dock apps.",
+    "description": "Draws a hotkey badge on the first ten Dock apps and Finder.",
     "minimumHSVersion": "2.0.0-rc.1"
 }

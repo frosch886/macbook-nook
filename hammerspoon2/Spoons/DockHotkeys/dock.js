@@ -17,34 +17,38 @@ function list() {
 }
 
 const finder = "com.apple.finder"
+const keys = [..."1234567890y"]
+const finderIndex = keys.indexOf("0")
 
-function items(bar, limit) {
+function items(bar) {
   const found = []
   let finderItem = null
   for (const item of bar.children()) {
     if (item.subrole !== "AXApplicationDockItem") continue
     if (item.title === "Finder") {
       finderItem = item
-    } else if (found.length < limit - 1) {
+    } else if (found.length < keys.length - 1) {
       found.push(item)
     }
   }
-  return finderItem ? found.concat([finderItem]) : found
+  if (finderItem) found.splice(finderIndex, 0, finderItem)
+  return found
 }
 
-function apps(limit) {
-  const ids = pinned().slice(0, limit - 1)
-  while (ids.length < limit - 1) ids.push(null)
-  return ids.concat([finder])
+function apps() {
+  const ids = pinned().slice(0, keys.length - 1)
+  while (ids.length < keys.length - 1) ids.push(null)
+  ids.splice(finderIndex, 0, finder)
+  return ids
 }
 
-function icons(limit) {
+function icons() {
   const bar = list()
   if (!bar) return { bar: null, icons: [] }
   return {
     bar: plainRect(bar.frame),
-    icons: items(bar, limit).map((item) => plainRect(item.frame)),
+    icons: items(bar).map((item) => plainRect(item.frame)),
   }
 }
 
-module.exports = { apps, icons }
+module.exports = { apps, icons, keys }

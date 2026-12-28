@@ -13,6 +13,7 @@ dock.bindHotkeys({
   app8: [["cmd"], "8"],
   app9: [["cmd"], "9"],
   app10: [["cmd"], "0"],
+  app11: [["cmd"], "y"],
 })
 
 dock.start()
