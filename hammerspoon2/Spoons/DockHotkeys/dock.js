@@ -17,7 +17,7 @@ function list() {
 }
 
 const finder = "com.apple.finder"
-const keys = [..."1234567890y"]
+const keys = [..."1234567890yu"]
 const finderIndex = keys.indexOf("0")
 
 function items(bar) {
