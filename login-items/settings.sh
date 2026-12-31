@@ -7,4 +7,3 @@ add() {
 
 add "/Applications/Hammerspoon 2.app"
 add /Applications/Mos.app
-add /Applications/Tailscale.app
