@@ -2,6 +2,7 @@
 brew "agent-browser"
 brew "dockutil"
 brew "ffmpeg"
+brew "gh"
 brew "git-filter-repo"
 brew "mas"
 brew "sevenzip"
