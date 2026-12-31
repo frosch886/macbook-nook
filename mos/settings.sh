@@ -32,9 +32,4 @@ data dash "$(keyboard 58)"
 data toggle "$(keyboard 56)"
 data block "$(keyboard 55)"
 
-data applications "$(cat <<JSON
-[{"path":"/Applications/Ghostty.app/Contents/MacOS/ghostty","displayName":"","inherit":false,"scroll":{"smooth":false,"smoothVertical":true,"smoothHorizontal":true,"smoothSimTrackpad":false,"reverse":true,"reverseVertical":true,"reverseHorizontal":true,"step":33.6,"speed":1.5,"duration":2,"deadZone":1,"dash":$(keyboard 58),"toggle":$(keyboard 56),"block":$(keyboard 55)}}]
-JSON
-)"
-
 open -a Mos

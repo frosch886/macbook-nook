@@ -3,7 +3,7 @@ set -e
 
 dockutil --remove all --no-restart
 
-dockutil --add /Applications/Ghostty.app --no-restart
+dockutil --add /Applications/Rex.app --no-restart
 dockutil --add /Applications/Firefox.app --no-restart
 dockutil --add "/Applications/Visual Studio Code.app" --no-restart
 dockutil --add /Applications/Claude.app --no-restart
