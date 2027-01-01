@@ -21,5 +21,6 @@ dockutil --add "$HOME/Developer" --view auto --display folder --sort name --no-r
 defaults write com.apple.dock tilesize -int 54
 defaults write com.apple.dock magnification -bool true
 defaults write com.apple.dock largesize -int 72
+defaults write com.apple.dock show-recents -bool false
 
 killall Dock
