@@ -21,10 +21,12 @@ module.exports = {
   },
 
   start() {
+    hotkeys.start()
     badges.start(this)
   },
 
   stop() {
+    hotkeys.stop()
     badges.stop()
   },
 }

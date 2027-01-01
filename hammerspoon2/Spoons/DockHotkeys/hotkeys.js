@@ -1,5 +1,25 @@
 const dock = require("./dock")
 
+let current = null
+let previous = null
+
+function track(app) {
+  if (!app || app.kind !== "standard" || !app.bundleID || app.bundleID === current) return
+  previous = current
+  current = app.bundleID
+}
+
+function start() {
+  track(hs.application.frontmost())
+  hs.application.on("didActivate", track)
+}
+
+function stop() {
+  hs.application.off("didActivate", track)
+  current = null
+  previous = null
+}
+
 function nextWindow(app) {
   const windows = app.visibleWindows
     .filter((window) => window.isStandard)
@@ -23,6 +43,8 @@ function toggle(position) {
   const next = nextWindow(front)
   if (next) {
     next.focus()
+  } else if (previous && previous !== id && hs.application.matchingBundleID(previous)) {
+    hs.application.launchOrFocus(previous)
   } else {
     front.hide()
   }
@@ -35,4 +57,4 @@ for (let position = 1; position <= dock.keys.length; position++) {
   defaultHotkeys["app" + position] = [["cmd"], dock.keys[position - 1]]
 }
 
-module.exports = { bindings, defaultHotkeys }
+module.exports = { bindings, defaultHotkeys, start, stop }
