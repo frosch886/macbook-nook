@@ -32,4 +32,5 @@ cask "font-cascadia-mono"
 
 # App Store
 mas "Amazon Kindle", id: 302584613
+mas "Amphetamine", id: 937984704
 mas "Paprika Recipe Manager", id: 1303222628
